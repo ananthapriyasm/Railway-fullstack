@@ -50,6 +50,17 @@ function App() {
     getEmployees();
   };
 
+   useEffect(() => {
+    fetch(`${API_URL}/`)
+      .then((response) => response.json())
+      .then((data) => {
+        setMessage(data.message);
+      })
+      .catch((error) => {
+        console.error(error);
+      });
+  }, []);
+
   return (
     <div style={{ padding: "40px" }}>
 
@@ -101,6 +112,7 @@ function App() {
       ))}
 
     </div>
+    
   );
 }
 
